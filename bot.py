@@ -21,7 +21,6 @@ class Form(StatesGroup):
     direction = State()
     message = State()
 
-# Клавиатура с выбором направления
 direction_keyboard = InlineKeyboardMarkup(
     inline_keyboard=[
         [InlineKeyboardButton(text="🎨 Художник", callback_data="dir_художник"),
@@ -45,7 +44,7 @@ start_keyboard = InlineKeyboardMarkup(
 async def start(message: Message, state: FSMContext):
     await state.clear()
     await message.answer(
-        "Привет! Это бот сообщества СПЛЕТЕНИЕ.\n"
+        "Привет! Это бот сообщества СПЛЕТЕНИЕ 🧶\n"
         "Здесь можно оставить заявку: рассказать, чем ты можешь помочь, "
         "или написать, если тебе нужна помощь.\n\n"
         "Нажми кнопку ниже, чтобы начать:",
@@ -55,7 +54,7 @@ async def start(message: Message, state: FSMContext):
 @dp.callback_query(F.data == "start_form")
 async def start_form(callback: CallbackQuery, state: FSMContext):
     await callback.message.answer(
-        "Какое у тебя направление? Выбери одно или несколько:",
+        "Какое у тебя направление? Выбери одно:",
         reply_markup=direction_keyboard
     )
     await state.set_state(Form.direction)
@@ -83,7 +82,7 @@ async def get_message(message: Message, state: FSMContext):
     data = await state.get_data()
     username = f"@{message.from_user.username}" if message.from_user.username else f"ID: {message.from_user.id}"
     text = (
-        "📩 Новая заявка в СПЛЕТЕНИЕ\n\n"
+        "📩 Новая заявка в СПЛЕТЕНИЕ 🧶\n\n"
         f"Ник: {username}\n"
         f"Направление: {data['direction']}\n"
         f"Сообщение: {message.text}"
